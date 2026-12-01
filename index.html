@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idea Machine · YouTube titles, description and hashtags</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Idea Machine</h1>
+  <p class="sub">Type a song or film topic. Get YouTube titles, a description and hashtags for the release.</p>
+
+  <form id="f">
+    <label>Topic
+      <input id="topic" required maxlength="120" placeholder="e.g. rain on a neon city, anime-style lofi short film">
+    </label>
+    <div class="row">
+      <label>Type
+        <select id="kind"><option value="song">Song / music video</option><option value="film">Short film</option></select>
+      </label>
+      <label>Mood
+        <select id="mood">
+          <option>dreamy</option><option>dark</option><option>hype</option><option>emotional</option><option>chill</option>
+        </select>
+      </label>
+    </div>
+    <details>
+      <summary>Use an AI model (optional)</summary>
+      <p class="hint">Works without a key using built-in templates. Add any OpenAI-compatible key for AI output. The key stays in your browser and is sent only to the API URL below.</p>
+      <label>API key <input id="key" type="password" autocomplete="off" placeholder="sk-..."></label>
+      <label>API base URL <input id="base" value="https://api.openai.com/v1"></label>
+      <label>Model <input id="model" value="gpt-4o-mini"></label>
+    </details>
+    <button type="submit" id="go">Generate</button>
+  </form>
+
+  <p id="status" role="status"></p>
+  <section id="out" hidden>
+    <h2>Titles</h2><ul id="titles"></ul>
+    <h2>Description</h2><pre id="desc"></pre><button class="copy" data-t="desc">Copy description</button>
+    <h2>Hashtags</h2><p id="tags"></p><button class="copy" data-t="tags">Copy hashtags</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
